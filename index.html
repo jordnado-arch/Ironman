@@ -28,7 +28,6 @@
         }
     </script>
     <style>
-        /* Optimisations tactiles et barre de défilement */
         * {
             -webkit-tap-highlight-color: transparent;
         }
@@ -63,12 +62,11 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 pb-24 md:pb-8">
 
-    <!-- En-tête supérieur (Desktop & Mobile) -->
+    <!-- En-tête supérieur -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3">
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
-                    <!-- Icône Montagne / Triathlon -->
                     <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
                     </svg>
@@ -103,7 +101,9 @@
                 </div>
             </button>
         </div>
-    <!-- Bandeau Chronomètre de Repos Épinglé en Permanence -->
+    </header>
+
+    <!-- Bandeau Chronomètre de Repos Épinglé -->
     <div id="rest-timer-bar" class="sticky top-[65px] z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-2 shadow-xl transition-colors">
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3 min-w-0">
@@ -126,12 +126,8 @@
     <!-- Contenu Principal -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-5">
 
-        <!-- ========================================================= -->
-        <!-- ONGLET 1 : PLANIFICATION CANADA MAN (48 SEMAINES)         -->
-        <!-- ========================================================= -->
+        <!-- ONGLET 1 : PLANIFICATION CANADA MAN -->
         <section id="tab-plan" class="space-y-5">
-            
-            <!-- Sélecteur Mois & Semaine -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
@@ -148,26 +144,19 @@
                         </h2>
                     </div>
 
-                    <!-- Navigation rapide semaine -->
                     <div class="flex items-center gap-2">
                         <button onclick="changeWeek(-1)" class="p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-200 active:scale-95 transition" title="Semaine précédente">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <select id="week-selector" onchange="selectWeek(parseInt(this.value))" class="flex-1 sm:w-56 bg-slate-950 border border-slate-700 text-white text-sm font-semibold rounded-xl px-3 py-3 focus:outline-none focus:border-cyan-500">
-                            <!-- Rempli par JS -->
-                        </select>
+                        <select id="week-selector" onchange="selectWeek(parseInt(this.value))" class="flex-1 sm:w-56 bg-slate-950 border border-slate-700 text-white text-sm font-semibold rounded-xl px-3 py-3 focus:outline-none focus:border-cyan-500"></select>
                         <button onclick="changeWeek(1)" class="p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-200 active:scale-95 transition" title="Semaine suivante">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
                 </div>
 
-                <!-- Filtre rapide par mois -->
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3" id="month-pills">
-                    <!-- Rempli par JS -->
-                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3" id="month-pills"></div>
 
-                <!-- Barre de progression de la semaine -->
                 <div class="bg-slate-950 rounded-xl p-3 border border-slate-800/80">
                     <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                         <span class="text-slate-400">Progression de la semaine</span>
@@ -178,7 +167,6 @@
                     </div>
                 </div>
 
-                <!-- Sélecteur d'affichage : Aujourd'hui seulement vs Toute la semaine -->
                 <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div class="grid grid-cols-2 sm:flex bg-slate-950 p-1 rounded-xl border border-slate-800">
                         <button onclick="setPlanViewMode('day')" id="btn-view-day" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-cyan-500 text-slate-950">
@@ -189,7 +177,6 @@
                         </button>
                     </div>
 
-                    <!-- Navigation jour par jour (visible en mode Aujourd'hui) -->
                     <div id="day-navigation-bar" class="flex items-center justify-between sm:justify-end gap-2">
                         <button onclick="changeSelectedDay(-1)" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 active:scale-95 transition">
                             ← Jour préc.
@@ -204,12 +191,8 @@
                 </div>
             </div>
 
-            <!-- Grille des 7 jours (Lundi à Dimanche) -->
-            <div id="days-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Généré dynamiquement par JS -->
-            </div>
+            <div id="days-container" class="grid grid-cols-1 gap-4"></div>
 
-            <!-- Repères clés Canada Man (Rappel rapide) -->
             <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-xs text-slate-400 space-y-1.5">
                 <div class="font-bold text-slate-200 flex items-center gap-2">
                     <span class="text-cyan-400">⚡</span> Repères Clés Canada Man Xtreme
@@ -219,12 +202,8 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- ONGLET 2 : MUSCULATION (PROGRAMMES HEXFIT)                -->
-        <!-- ========================================================= -->
+        <!-- ONGLET 2 : MUSCULATION HEXFIT -->
         <section id="tab-muscu" class="hidden space-y-5">
-            
-            <!-- Sélecteur de Programme & Actions -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -239,7 +218,6 @@
                     </div>
                 </div>
 
-                <!-- Boutons Choix Programme Haut / Bas -->
                 <div class="grid grid-cols-2 gap-3">
                     <button onclick="selectMuscuProgram('haut')" id="btn-prog-haut" class="p-3.5 rounded-xl border-2 text-left transition-all bg-cyan-500/15 border-cyan-500 text-white">
                         <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Mardi & Samedi</div>
@@ -254,7 +232,6 @@
                     </button>
                 </div>
 
-                <!-- Barre de progression de la séance en cours -->
                 <div class="flex items-center justify-between bg-slate-950 px-3.5 py-2.5 rounded-xl border border-slate-800">
                     <div class="text-xs text-slate-400">
                         Séries complétées : <strong id="muscu-sets-counter" class="text-white">0 / 0</strong>
@@ -265,12 +242,8 @@
                 </div>
             </div>
 
-            <!-- Liste des Exercices du Programme Sélectionné -->
-            <div id="exercises-list" class="space-y-4">
-                <!-- Généré par JS -->
-            </div>
+            <div id="exercises-list" class="space-y-4"></div>
 
-            <!-- Bouton Finaliser la Séance -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
                 <label class="block text-xs font-semibold text-slate-400">Notes de fin de séance (énergie, douleurs, sensations) :</label>
                 <input type="text" id="workout-session-note" placeholder="Ex: Bonne congestion, augmenté les charges au développé incliné..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
@@ -287,12 +260,8 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- ONGLET 3 : SUIVI POIDS & HISTORIQUE                       -->
-        <!-- ========================================================= -->
+        <!-- ONGLET 3 : SUIVI POIDS & HISTORIQUE -->
         <section id="tab-stats" class="hidden space-y-5">
-            
-            <!-- Carte Objectif Prise de Masse -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -305,7 +274,6 @@
                     </div>
                 </div>
 
-                <!-- Formulaire rapide d'ajout de pesée -->
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950 p-3 rounded-xl border border-slate-800">
                     <div class="sm:col-span-3">
                         <label class="block text-[11px] font-semibold text-slate-400 mb-1">Poids (lb)</label>
@@ -326,39 +294,28 @@
                     </div>
                 </div>
 
-                <!-- Graphique SVG Évolution du Poids -->
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
                     <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
                         <span>Courbe de progression (lb)</span>
                         <span class="text-amber-400 font-semibold">Cible : 210 lb</span>
                     </div>
-                    <div class="w-full h-48" id="weight-chart-container">
-                        <!-- SVG généré par JS -->
-                    </div>
+                    <div class="w-full h-48" id="weight-chart-container"></div>
                 </div>
 
-                <!-- Liste des pesées récentes -->
-                <div id="weight-history-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1">
-                    <!-- Rempli par JS -->
-                </div>
+                <div id="weight-history-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
             </div>
 
-            <!-- Statistiques Globales & Historique Musculation -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
                 <div class="flex items-center justify-between">
                     <h3 class="text-lg font-extrabold text-white">Historique des Séances Musculation</h3>
                     <span id="total-workouts-badge" class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-bold">0 séance</span>
                 </div>
-
-                <div id="workout-history-container" class="space-y-3">
-                    <!-- Rempli par JS -->
-                </div>
+                <div id="workout-history-container" class="space-y-3"></div>
             </div>
 
-            <!-- Sauvegarde & Exportation JSON -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
                 <h3 class="text-base font-extrabold text-white">Sauvegarde & Transfert des données</h3>
-                <p class="text-xs text-slate-400">Tes données sont enregistrées automatiquement sur cet appareil. Exporte un fichier de secours régulièrement pour ne jamais perdre ton historique.</p>
+                <p class="text-xs text-slate-400">Tes données sont enregistrées automatiquement sur cet appareil. Exporte un fichier de secours régulièrement.</p>
                 <div class="flex flex-wrap gap-2.5 pt-1">
                     <button onclick="exportDataJSON()" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition">
                         ⬇ Exporter sauvegarde (JSON)
@@ -373,10 +330,9 @@
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- Barre de Navigation Inférieure (Mobile) -->
+    <!-- Navigation Inférieure Mobile -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 flex justify-around items-center">
         <button onclick="switchTab('plan')" id="nav-mob-plan" class="nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-cyan-400">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -392,11 +348,7 @@
         </button>
     </nav>
 
-    <!-- ========================================================= -->
-    <!-- MODALES & TOASTS (Remplace alert/confirm)                 -->
-    <!-- ========================================================= -->
-
-    <!-- Modale Consignes Techniques Exercice -->
+    <!-- Modales -->
     <div id="modal-info" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-start justify-between gap-3">
@@ -420,1064 +372,13 @@
                     <div id="modal-info-rest" class="text-xs font-bold text-cyan-400 mt-0.5">02:00</div>
                 </div>
             </div>
-            <p id="modal-info-desc" class="text-sm text-slate-300 leading-relaxed bg-slate-850 p-3.5 rounded-xl border border-slate-800">
-                Description...
-            </p>
+            <p id="modal-info-desc" class="text-sm text-slate-300 leading-relaxed bg-slate-850 p-3.5 rounded-xl border border-slate-800"></p>
             <button onclick="closeModal('modal-info')" class="w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm">Compris</button>
         </div>
     </div>
 
-    <!-- Modale Ajouter un Exercice Personnalisé -->
     <div id="modal-add-ex" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-white">Ajouter un exercice</h3>
-                <button onclick="closeModal('modal-add-ex')" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">✕</button>
-            </div>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Nom de l'exercice</label>
-                    <input type="text" id="new-ex-name" placeholder="Ex: Curl biceps haltères" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre de séries</label>
-                        <input type="number" id="new-ex-sets" value="3" min="1" max="10" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Cible répétitions</label>
-                        <input type="text" id="new-ex-reps" value="10;10;10" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Tempo</label>
-                        <input type="text" id="new-ex-tempo" value="2-0-2-0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Repos (sec)</label>
-                        <input type="number" id="new-ex-rest" value="90" step="15" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2 pt-2">
-                <button onclick="closeModal('modal-add-ex')" class="flex-1 py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Annuler</button>
-                <button onclick="saveCustomExercise()" class="flex-1 py-3 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-sm">Ajouter</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modale Ajouter une séance personnalisée dans le calendrier -->
-    <div id="modal-add-session" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-extrabold text-white">Ajouter une séance (<span id="modal-session-day-label">Lundi</span>)</h3>
-                <button onclick="closeModal('modal-add-session')" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">✕</button>
-            </div>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Moment de la journée</label>
-                    <select id="new-sess-time" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                        <option value="AM">AM (Matin)</option>
-                        <option value="Midi">Midi</option>
-                        <option value="PM">PM (Après-midi)</option>
-                        <option value="16 h 30">16 h 30</option>
-                        <option value="Soir">Soir</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Discipline</label>
-                    <select id="new-sess-type" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                        <option value="Course">Course</option>
-                        <option value="Vélo">Vélo</option>
-                        <option value="Nage">Nage / Lac</option>
-                        <option value="Muscu">Musculation</option>
-                        <option value="Brick">Brick (Vélo + Course)</option>
-                        <option value="Mobilité">Mobilité / Récup</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Description de la séance</label>
-                    <input type="text" id="new-sess-title" placeholder="Ex: Course 4x4 min Z4 (1h)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                </div>
-            </div>
-            <div class="flex gap-2 pt-2">
-                <button onclick="closeModal('modal-add-session')" class="flex-1 py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Annuler</button>
-                <button onclick="confirmAddCustomSession()" class="flex-1 py-3 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-sm">Enregistrer</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modale Confirmation Réinitialisation -->
-    <div id="modal-confirm-reset" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-rose-500/40 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-bold">!</div>
-            <h3 class="text-lg font-extrabold text-white">Réinitialiser toutes les données ?</h3>
-            <p class="text-xs text-slate-400">Cette action effacera tes séances cochées, tes charges enregistrées et ton suivi de poids. Pense à exporter une sauvegarde JSON avant.</p>
-            <div class="flex gap-2 pt-2">
-                <button onclick="closeModal('modal-confirm-reset')" class="flex-1 py-3 rounded-xl bg-slate-800 text-slate-200 font-bold text-sm">Annuler</button>
-                <button onclick="executeResetAll()" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm">Oui, effacer</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="bg-slate-800 border border-cyan-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span id="toast-msg" class="text-xs font-semibold">Enregistré !</span>
-        </div>
-    </div>
-
-    <script>
-        /* =====================================================================
-           1. DONNÉES INITIALES : PLANIFICATION 48 SEMAINES (CANADA MAN XTREME)
-           ===================================================================== */
-        const MONTHS_META = [
-            { id: 'nov26', name: 'Novembre 2026', obj: 'Prise de masse (195 → 203 lb)', weeks: [1, 2, 3, 4] },
-            { id: 'dec26', name: 'Décembre 2026', obj: 'Prise de masse (203 → 210 lb)', weeks: [5, 6, 7, 8] },
-            { id: 'jan27', name: 'Janvier 2027', obj: 'Fondation Aérobie & Seuil Z4 (~208 lb)', weeks: [9, 10, 11, 12] },
-            { id: 'feb27', name: 'Février 2027', obj: 'Consolidation Aérobie & Endurance', weeks: [13, 14, 15, 16] },
-            { id: 'mar27', name: 'Mars 2027', obj: 'Force Spécifique Côtes (Tacx/Zwift)', weeks: [17, 18, 19, 20] },
-            { id: 'apr27', name: 'Avril 2027', obj: 'Transition Route Extérieure & Dénivelé', weeks: [21, 22, 23, 24] },
-            { id: 'may27', name: 'Mai 2027', obj: 'Volume Montagne & 1 Séance Jambes', weeks: [25, 26, 27, 28] },
-            { id: 'jun27', name: 'Juin 2027', obj: 'Endurance Longue Montagne', weeks: [29, 30, 31, 32] },
-            { id: 'jul27', name: 'Juillet 2027', obj: 'Surcharge & Spécifique Canada Man', weeks: [33, 34, 35, 36] },
-            { id: 'aug27', name: 'Août 2027', obj: 'Pic d\'Endurance Canada Man (Vol. Max)', weeks: [37, 38, 39, 40] },
-            { id: 'sep27', name: 'Septembre 2027', obj: 'Dernière Surcharge & Affûtage 1-2', weeks: [41, 42, 43, 44] },
-            { id: 'oct27', name: 'Octobre 2027', obj: 'Affûtage Final & Jour J Canada Man', weeks: [45, 46, 47, 48] }
-        ];
-
-        const DAYS_NAMES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-
-        // Helper pour créer une séance rapidement
-        const s = (time, type, title) => ({ time, type, title });
-
-        // Base complète des 48 semaines fidèle au PDF de Jordan Nadeau
-        const WEEKS_PLAN = {
-            // NOVEMBRE 2026
-            1: { monthId: 'nov26', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 40 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 30 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 50 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            2: { monthId: 'nov26', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 45 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 60 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 40 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            3: { monthId: 'nov26', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut (charges +)')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 50 min Z2'), s('Soir', 'Muscu', 'Muscu Bas (charges +)')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 25 min Z2')],
-                [s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 65 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 45 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            4: { monthId: 'nov26', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 25 min Z2'), s('Soir', 'Muscu', 'Muscu Haut (-20% vol.)')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 35 min Z1'), s('Soir', 'Muscu', 'Muscu Bas (-20% vol.)')],
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('16 h 30', 'Course', 'Course 25 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 40 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')]
-            ]},
-
-            // DÉCEMBRE 2026
-            5: { monthId: 'dec26', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 55 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 25 min Z2')],
-                [s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 70 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 45 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            6: { monthId: 'dec26', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 60 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 30 min Z2')],
-                [s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 75 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 50 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            7: { monthId: 'dec26', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut (pic force)')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 65 min Z2'), s('Soir', 'Muscu', 'Muscu Bas (pic force)')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 30 min Z2')],
-                [s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 85 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 55 min Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            8: { monthId: 'dec26', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 25 min Z2'), s('Soir', 'Muscu', 'Muscu Haut (-25% vol.)')],
-                [s('PM', 'Vélo', 'Vélo stationnaire 40 min Z1'), s('Soir', 'Muscu', 'Muscu Bas (-25% vol.)')],
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('16 h 30', 'Course', 'Course 30 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stationnaire 50 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')]
-            ]},
-
-            // JANVIER 2027
-            9: { monthId: 'jan27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 60 min Z2 (3×6 min 95 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('16 h 30', 'Course', 'Course 45 min (3×4 min Z4)')],
-                [s('AM', 'Vélo', 'Vélo Zwift 1 h 45 Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 00 Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            10: { monthId: 'jan27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 65 min Z2 (3×8 min 95 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('16 h 30', 'Course', 'Course 45 min (3×5 min Z4)')],
-                [s('AM', 'Vélo', 'Vélo Zwift 2 h 00 Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 05 Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            11: { monthId: 'jan27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 70 min Z2 (4×8 min 95 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('16 h 30', 'Course', 'Course 50 min (4×5 min Z4)')],
-                [s('AM', 'Vélo', 'Vélo Zwift 2 h 15 Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 10 Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            12: { monthId: 'jan27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 45 min Z1-Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stat. 1 h 15 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 45 min Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')]
-            ]},
-
-            // FÉVRIER 2027
-            13: { monthId: 'feb27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 70 min Z2 (4×8 min 95 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 50 min (3×6 min Z4)')],
-                [s('AM', 'Vélo', 'Vélo Zwift 2 h 15 Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 10 Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            14: { monthId: 'feb27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 75 min Z2 (4×8 min 95 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 50 min (3×7 min Z4)')],
-                [s('AM', 'Vélo', 'Vélo Zwift 2 h 30 Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 15 Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            15: { monthId: 'feb27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 80 min Z2 (5×8 min 95 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 55 min (4×6 min Z4)')],
-                [s('AM', 'Vélo', 'Vélo Zwift 2 h 45 Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 20 Z2'), s('Soir', 'Muscu', 'Muscu Bas + ABS')]
-            ]},
-            16: { monthId: 'feb27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 50 min Z1-Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('AM', 'Vélo', 'Vélo stat. 1 h 30 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 50 min Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')]
-            ]},
-
-            // MARS 2027
-            17: { monthId: 'mar27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Tacx Zwift 70 min côtes (4×6 min 65 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('16 h 30', 'Course', 'Course 50 min (4×2 min côtes Z4)')],
-                [s('AM', 'Brick', 'Vélo Zwift vallonné 2 h 45 + Brick 10 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 20 Z2'), s('Soir', 'Muscu', 'Muscu Bas allégée')]
-            ]},
-            18: { monthId: 'mar27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Tacx Zwift 75 min côtes (5×6 min 65 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('16 h 30', 'Course', 'Course 55 min (5×2 min côtes Z4)')],
-                [s('AM', 'Brick', 'Vélo Zwift vallonné 3 h 00 + Brick 15 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 25 Z2'), s('Soir', 'Muscu', 'Muscu Bas allégée')]
-            ]},
-            19: { monthId: 'mar27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Tacx Zwift 85 min côtes (5×8 min 65 rpm)'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min (6×2 min côtes Z4)')],
-                [s('AM', 'Brick', 'Vélo Zwift cols 3 h 15 + Brick 15 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 30 Z2'), s('Soir', 'Muscu', 'Muscu Bas allégée')]
-            ]},
-            20: { monthId: 'mar27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo stat. 50 min Z1-Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('AM', 'Vélo', 'Vélo Zwift 1 h 45 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 55 min Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')]
-            ]},
-
-            // AVRIL 2027
-            21: { monthId: 'apr27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Tacx Zwift 80 min côtes'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('16 h 30', 'Course', 'Course 55 min (5×2 min côtes Z4)')],
-                [s('AM', 'Brick', 'Vélo route vallonné 3 h 15 + Brick 15 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 30 vallonnée'), s('Soir', 'Muscu', 'Muscu Bas allégée')]
-            ]},
-            22: { monthId: 'apr27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Tacx Zwift 90 min côtes'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min (6×2 min côtes Z4)')],
-                [s('AM', 'Brick', 'Vélo route vallonné 3 h 30 + Brick 15 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 35 vallonnée'), s('Soir', 'Muscu', 'Muscu Bas allégée')]
-            ]},
-            23: { monthId: 'apr27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 90 min côtes / vallonné'), s('Soir', 'Muscu', 'Muscu Bas + ABS')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min (6×3 min côtes Z4)')],
-                [s('AM', 'Brick', 'Vélo route 3 h 45 (1 600 m D+) + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course 1 h 40 vallonnée'), s('Soir', 'Muscu', 'Muscu Bas allégée')]
-            ]},
-            24: { monthId: 'apr27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 55 min Z1-Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('AM', 'Vélo', 'Vélo route 2 h 15 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 1 h 00 Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')]
-            ]},
-
-            // MAI 2027
-            25: { monthId: 'may27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 85 min cols / vallonné'), s('Soir', 'Muscu', 'Muscu Bas unique')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min tempo Z3/Z4 côtes')],
-                [s('AM', 'Brick', 'Vélo route 3 h 45 (1 800 m D+) + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course sentier / côtes 1 h 40'), s('Soir', 'Repos', 'Repos jambes')]
-            ]},
-            26: { monthId: 'may27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 90 min cols / vallonné'), s('Soir', 'Muscu', 'Muscu Bas unique')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 65 min tempo Z3/Z4 côtes')],
-                [s('AM', 'Brick', 'Vélo route 4 h 00 (2 000 m D+) + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course sentier / côtes 1 h 45'), s('Soir', 'Repos', 'Repos jambes')]
-            ]},
-            27: { monthId: 'may27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 95 min cols / vallonné'), s('Soir', 'Muscu', 'Muscu Bas unique')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 50 min Z2')],
-                [s('16 h 30', 'Course', 'Course 70 min tempo Z3/Z4 côtes')],
-                [s('AM', 'Brick', 'Vélo route 4 h 15 (2 100 m D+) + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course sentier / côtes 1 h 55'), s('Soir', 'Repos', 'Repos jambes')]
-            ]},
-            28: { monthId: 'may27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 60 min Z1-Z2'), s('Soir', 'Muscu', 'Muscu Bas léger')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('AM', 'Vélo', 'Vélo route 2 h 30 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 1 h 10 Z2'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-
-            // JUIN 2027
-            29: { monthId: 'jun27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 90 min cols'), s('Soir', 'Muscu', 'Muscu Bas unique')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 70 min tempo Z3/Z4 côtes')],
-                [s('AM', 'Brick', 'Vélo route 4 h 15 + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course sentier / côtes 1 h 50'), s('Soir', 'Repos', 'Repos jambes')]
-            ]},
-            30: { monthId: 'jun27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 90 min cols'), s('Soir', 'Muscu', 'Muscu Bas unique')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 75 min tempo Z3/Z4 côtes')],
-                [s('AM', 'Brick', 'Vélo route 4 h 30 + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course sentier / côtes 2 h 00'), s('Soir', 'Repos', 'Repos jambes')]
-            ]},
-            31: { monthId: 'jun27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('PM', 'Vélo', 'Vélo 1 h 45 cols'), s('Soir', 'Muscu', 'Muscu Bas unique')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 50 min Z2')],
-                [s('16 h 30', 'Course', 'Course 75 min dénivelé Z3/Z4')],
-                [s('AM', 'Brick', 'Vélo route 4 h 45 (2 300 m D+) + Brick 25 min'), s('Soir', 'Muscu', 'Muscu Haut + ABS')],
-                [s('AM', 'Course', 'Course montagne 2 h 10'), s('Soir', 'Repos', 'Repos jambes')]
-            ]},
-            32: { monthId: 'jun27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 60 min Z1-Z2'), s('Soir', 'Mobilité', 'Mobilité / gainage')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('AM', 'Vélo', 'Vélo route 2 h 45 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 1 h 15 Z2'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-
-            // JUILLET 2027
-            33: { monthId: 'jul27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 40 côtes'), s('Soir', 'Mobilité', 'Renforcement léger 20 min')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 70 min dénivelé Z3/Z4')],
-                [s('AM', 'Brick', 'Vélo route 4 h 45 + Brick 25 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course montagne 2 h 10'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            34: { monthId: 'jul27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 45 côtes'), s('Soir', 'Mobilité', 'Renforcement léger 20 min')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 75 min dénivelé Z3/Z4')],
-                [s('AM', 'Brick', 'Vélo route 5 h 00 (2 500 m D+) + Brick 25 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course montagne 2 h 15'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            35: { monthId: 'jul27', type: 'Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 2 h 00 côtes'), s('Soir', 'Mobilité', 'Renforcement léger 20 min')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 50 min Z2')],
-                [s('16 h 30', 'Course', 'Course 75 min (côtes + traversée ruisseau)')],
-                [s('AM', 'Brick', 'Vélo route 5 h 15 (2 500 m D+) + Brick 30 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course montagne 2 h 30'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            36: { monthId: 'jul27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 00 Z1-Z2'), s('Soir', 'Mobilité', 'Mobilité / étirements')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('AM', 'Vélo', 'Vélo route 3 h 00 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 1 h 20 Z2'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-
-            // AOÛT 2027
-            37: { monthId: 'aug27', type: 'Progression', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 45 côtes'), s('Soir', 'Mobilité', 'Renforcement léger 20 min')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 75 min (côtes + marche rapide)')],
-                [s('AM', 'Brick', 'Vélo route 5 h 15 + Brick 30 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course montagne 2 h 30'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            38: { monthId: 'aug27', type: 'Pic Vélo', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 2 h 00 côtes'), s('Soir', 'Mobilité', 'Renforcement léger 20 min')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min Z2 (pré-pic)')],
-                [s('AM', 'Brick', 'Sortie Pic Vélo 5 h 45 (165 km D+) + Brick 30 min'), s('Soir', 'Repos', 'Repos')],
-                [s('AM', 'Course', 'Course montagne 2 h 00'), s('PM', 'Nage', 'Test lac optionnel (néoprène)')]
-            ]},
-            39: { monthId: 'aug27', type: 'Pic Course', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 45 côtes'), s('Soir', 'Mobilité', 'Renforcement léger 20 min')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min Z2')],
-                [s('AM', 'Brick', 'Vélo route 4 h 30 (2 200 m D+) + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Sortie Pic Course montagne 2 h 45 - 3 h 00'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            40: { monthId: 'aug27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 00 Z1-Z2'), s('Soir', 'Mobilité', 'Mobilité / étirements')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1')],
-                [s('16 h 30', 'Course', 'Course 45 min Z2')],
-                [s('AM', 'Vélo', 'Vélo route 3 h 00 Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course 1 h 30 Z2'), s('PM', 'Nage', 'Test lac optionnel')]
-            ]},
-
-            // SEPTEMBRE 2027
-            41: { monthId: 'sep27', type: 'Rappel Surcharge', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 35 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 30 côtes'), s('Soir', 'Mobilité', 'Mobilité / gainage')],
-                [s('Midi', 'Vélo', 'Vélo 35 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('16 h 30', 'Course', 'Course 60 min (rappels Z3/Z4 côtes)')],
-                [s('AM', 'Brick', 'Vélo vallonné 4 h 00 (2 000 m D+) + Brick 20 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course montagne 2 h 00'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            42: { monthId: 'sep27', type: 'Assimilation', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('PM', 'Vélo', 'Vélo 1 h 15 Z2'), s('Soir', 'Mobilité', 'Mobilité / gainage')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 40 min Z2')],
-                [s('16 h 30', 'Course', 'Course 50 min (3×4 min Z4)')],
-                [s('AM', 'Brick', 'Vélo vallonné 3 h 15 + Brick 15 min'), s('Soir', 'Muscu', 'Muscu Haut léger')],
-                [s('AM', 'Course', 'Course montagne 1 h 45'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            43: { monthId: 'sep27', type: 'Affûtage 1', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Muscu', 'Muscu Haut léger (dernière séance)')],
-                [s('PM', 'Vélo', 'Vélo 1 h 00 Z2'), s('Soir', 'Mobilité', 'Mobilité / étirements')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('16 h 30', 'Course', 'Course 45 min (rappels Z3/Z4)')],
-                [s('AM', 'Brick', 'Vélo vallonné 2 h 30 + Brick 15 min'), s('Soir', 'Repos', 'Repos')],
-                [s('AM', 'Course', 'Course montagne 1 h 20'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            44: { monthId: 'sep27', type: 'Affûtage 2', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 30 min Z2'), s('Soir', 'Mobilité', 'Mobilité / gainage')],
-                [s('PM', 'Vélo', 'Vélo 50 min Z2'), s('Soir', 'Repos', 'Repos')],
-                [s('Midi', 'Vélo', 'Vélo 30 min Z1'), s('16 h 30', 'Course', 'Course 35 min Z2')],
-                [s('16 h 30', 'Course', 'Course 40 min (4×2 min Z4)')],
-                [s('AM', 'Brick', 'Vélo 1 h 45 Z2 + Brick 10 min'), s('Soir', 'Repos', 'Repos')],
-                [s('AM', 'Course', 'Course 1 h 00 Z2'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-
-            // OCTOBRE 2027
-            45: { monthId: 'oct27', type: 'Affûtage Final', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 25 min Z2'), s('Soir', 'Mobilité', 'Mobilité / étirements')],
-                [s('PM', 'Vélo', 'Vélo 45 min Z1-Z2'), s('Soir', 'Repos', 'Repos')],
-                [s('Midi', 'Vélo', 'Vélo 25 min Z1'), s('16 h 30', 'Course', 'Course 30 min Z2')],
-                [s('16 h 30', 'Course', 'Course 35 min (3×90s Z4)')],
-                [s('AM', 'Brick', 'Vélo 1 h 15 Z2 + Brick 10 min'), s('Soir', 'Repos', 'Repos')],
-                [s('AM', 'Course', 'Course 45 min Z2'), s('Soir', 'Repos', 'Repos complet')]
-            ]},
-            46: { monthId: 'oct27', type: 'Semaine Jour J', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Midi', 'Course', 'Course 25 min Z2'), s('Soir', 'Mobilité', 'Mobilité / étirements')],
-                [s('PM', 'Vélo', 'Vélo 40 min Z1-Z2 (vérif. matériel vélo)')],
-                [s('16 h 30', 'Course', 'Course 25 min Z2 + 3 lignes droites')],
-                [s('Journée', 'Repos', 'Déplacement Lac-Mégantic & dépôt matériel')],
-                [s('AM', 'Brick', 'JOUR J : CANADA MAN XTREME TRIATHLON (3.8k / 180k / 42k)')],
-                [s('Journée', 'Repos', 'Récupération complète & célébration')]
-            ]},
-            47: { monthId: 'oct27', type: 'Récupération 1', days: [
-                [s('Journée', 'Repos', 'Repos post-course — Sommeil & hydratation')],
-                [s('Journée', 'Mobilité', 'Marche légère 20 min')],
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Journée', 'Mobilité', 'Mobilité douce & étirements')],
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Journée', 'Mobilité', 'Marche libre')],
-                [s('Journée', 'Repos', 'Repos complet')]
-            ]},
-            48: { monthId: 'oct27', type: 'Récupération 2', days: [
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Journée', 'Mobilité', 'Marche ou vélo très léger 25 min Z1')],
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Journée', 'Mobilité', 'Mobilité douce')],
-                [s('Journée', 'Repos', 'Repos complet')],
-                [s('Journée', 'Vélo', 'Reprise vélo libre 30 min Z1 (optionnel)')],
-                [s('Journée', 'Repos', 'Bilan de saison')]
-            ]}
-        };
-
-        /* =====================================================================
-           2. PROGRAMMES DE MUSCULATION HEXFIT (ALEXANDRE TREMBLAY)
-           ===================================================================== */
-        const DEFAULT_PROGRAMS = {
-            haut: [
-                {
-                    id: 'h1', num: '1', name: 'Bicycle (Échauffement)', sets: 1,
-                    targets: ['10:00'], tempo: 'Continu', restSec: 0, restLabel: '00:00',
-                    desc: 'Échauffement cardiovasculaire sur vélo stationnaire pendant 10 minutes à intensité légère (Phase 1).'
-                },
-                {
-                    id: 'h2', num: '2', name: 'Push-up pieds sur banc épaules à 90°', sets: 2,
-                    targets: ['MAX', 'MAX'], tempo: '2-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Garder le dos droit, les abdos tendus et la tête droite. Descendre la poitrine vers le sol en gardant les coudes vers l\'extérieur et alignés avec les épaules. Prise moyenne à large.'
-                },
-                {
-                    id: 'h3', num: '3', name: 'Push-up prise moyenne avec sacs', sets: 2,
-                    targets: ['MAX', 'MAX'], tempo: '2-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Position push-up, les pouces alignés avec les épaules, faire des poussées en gardant un angle de 90° aux épaules. Garder le dos droit, les abdos tendus et la tête droite.'
-                },
-                {
-                    id: 'h4', num: '4', name: 'Pull-Up prise large', sets: 4,
-                    targets: ['MAX', 'MAX', 'MAX', 'MAX'], tempo: '2-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Placer vos mains dans une position large (pronation). Tirer votre corps jusqu\'à ce que votre menton atteigne la barre.'
-                },
-                {
-                    id: 'h5', num: '5', name: 'Développé pectoraux incliné avec DB (30°)', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Garder le dos à plat sur le banc incliné à 30° et les abdos tendus. Débuter l\'exercice les dumbbells au niveau des pectoraux, soulever en gardant les avant-bras sous les dumbbells et pousser verticalement (prise pronation).'
-                },
-                {
-                    id: 'h6', num: '6', name: 'DB Row sur banc incliné (45°)', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Couché sur le ventre sur un banc incliné à 45° environ. Tirer les coudes vers l\'arrière, la cage thoracique doit être sortie sur la fin du mouvement et les épaules tirées vers l\'arrière (serrer les omoplates). Revenir à la position de départ.'
-                },
-                {
-                    id: 'h7', num: '7', name: 'Dumbbell Fly incliné prise neutre (30°)', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Garder le dos à plat sur le banc incliné à 30° et les abdos tendus. Garder les coudes légèrement fléchis tout au long du mouvement. Prise neutre (ou marteau).'
-                },
-                {
-                    id: 'h8', num: '8', name: 'Fly dos avec DB', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Pieds largeur des épaules, genoux fléchis, buste penché vers l\'avant presque parallèle au sol, dos droit. Tenir un dumbbell dans chaque main en prise neutre. Coudes légèrement fléchis, lever sur le côté pour aligner les bras avec les épaules.'
-                },
-                {
-                    id: 'h9', num: '9', name: 'Chin-ups prise moyenne', sets: 4,
-                    targets: ['MAX', 'MAX', 'MAX', 'MAX'], tempo: '2-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Tirer le corps jusqu\'à amener le menton au-dessus de la barre. Prise supination (paumes vers soi) à largeur des épaules.'
-                },
-                {
-                    id: 'h10', num: '10', name: 'Elbow Extension On Bench jambes tendues', sets: 4,
-                    targets: ['MAX', 'MAX', 'MAX', 'MAX'], tempo: '2-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Mains sur le rebord d\'un banc (pronation), jambes tendues devant vous, pieds au sol largeur des épaules. Effectuer des extensions des coudes (dips sur banc) en gardant les abdos serrés.'
-                },
-                {
-                    id: 'h11', num: '11', name: 'Extension coudes au-dessus tête avec poids', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Garder le dos droit et les abdos tendus. Tenir la charge au-dessus de votre tête les bras droits, la descendre derrière la tête en gardant les coudes fixes et serrés.'
-                },
-                {
-                    id: 'h12', num: '12', name: 'Assis tirage de jambes abdos', sets: 4,
-                    targets: ['20', '20', '20', '20'], tempo: '2-0-2-0', restSec: 60, restLabel: '01:00',
-                    desc: 'Assis, en appui sur les mains derrière soi, jambes en extension devant vous, garder les pieds soulevés du sol. Tirer les genoux vers la poitrine tout en relevant le haut du corps. Garder les abdos contractés.'
-                }
-            ],
-            bas: [
-                {
-                    id: 'b1', num: '1', name: 'Bicycle (Échauffement)', sets: 1,
-                    targets: ['10:00'], tempo: 'Continu', restSec: 0, restLabel: '00:00',
-                    desc: 'Échauffement cardiovasculaire sur vélo stationnaire pendant 10 minutes (Phase 1).'
-                },
-                {
-                    id: 'b2', num: '2', name: 'Deadlift', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '3-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Pieds à la largeur des épaules, prise moyenne des mains (pouces alignés avec les épaules). Lever la charge tout en gardant la barre près du corps, dos droit, abdos contractés et tête haute.'
-                },
-                {
-                    id: 'b3', num: '3', name: 'Développé épaules assis DB', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Assis sur un banc à 90°, dos droit et abdos gainés. Haltères en prise pronation au niveau des épaules, coudes à 90°. Pousser à la verticale au-dessus de la tête, puis redescendre juste sous le niveau des épaules.'
-                },
-                {
-                    id: 'b4', num: '4', name: 'Bb Squat nuque Sumo', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '3-0-2-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Barre sur les trapèzes. Pieds placés plus larges que les épaules et pointant vers l\'extérieur à environ 45°. Descendre en gardant la tête haute, le dos droit et les genoux alignés avec les pieds.'
-                },
-                {
-                    id: 'b5', num: '5', name: 'Combo DB lever devant + côté', sets: 4,
-                    targets: ['10', '10', '8', '8'], tempo: '2-0-3-0', restSec: 120, restLabel: '02:00',
-                    desc: 'Debout, genoux légèrement fléchis, dos droit, un dumbbell dans chaque main prise neutre. Lever de chaque côté à hauteur des épaules, redescendre, puis lever devant vous à hauteur des épaules. Coudes légèrement fléchis.'
-                },
-                {
-                    id: 'b6a', num: '6A', name: 'Dumbbell Static Split Squat (Superset 6B)', sets: 4,
-                    targets: ['15-15', '15-15', '15-15', '15-15'], tempo: '2-0-2-0', restSec: 0, restLabel: '00:00 → 6B',
-                    desc: 'En position de fente (split squat), un dumbbell dans chaque main, maintenir la position basse (hanche et genoux à 90°) ou effectuer les répétitions par jambe en gardant le dos droit et la tête haute. Enchaîner sans repos avec 6B.'
-                },
-                {
-                    id: 'b6b', num: '6B', name: 'Élévation latérale élastique / Abducteurs', sets: 4,
-                    targets: ['15-15', '15-15', '15-15', '15-15'], tempo: '1-1-1-1', restSec: 60, restLabel: '01:00',
-                    desc: 'Debout (appui sur chaise si besoin), élastique autour des chevilles. Faire des abductions de hanche sur le côté en gardant le pied aligné avec la hanche, dos droit et ventre contracté.'
-                },
-                {
-                    id: 'b7a', num: '7A', name: 'Extension de chevilles avec DB (Triset 7B)', sets: 4,
-                    targets: ['15', '15', '15', '15'], tempo: '2-2-2-0', restSec: 0, restLabel: '00:00 → 7B',
-                    desc: 'Garder la tête haute au-dessus des pieds. Effectuer des extensions de chevilles (mollets) avec un haltère ou kettlebell dans chaque main en marquant une pause en haut. Enchaîner avec 7B.'
-                },
-                {
-                    id: 'b7b', num: '7B', name: 'Crunch de côté (Triset 7C)', sets: 4,
-                    targets: ['20-20', '20-20', '20-20', '20-20'], tempo: 'Contrôlé', restSec: 0, restLabel: '00:00 → 7C',
-                    desc: 'Pieds au sol, lever les épaules en dirigeant la tête et le buste sur le côté (obliques). Garder le bas du dos à plat au sol et les abdos tendus. Enchaîner avec 7C.'
-                },
-                {
-                    id: 'b7c', num: '7C', name: 'Jack Knife 1 côté à la fois (ouverture thoracique)', sets: 4,
-                    targets: ['20-20', '20-20', '20-20', '20-20'], tempo: 'Contrôlé', restSec: 60, restLabel: '01:00',
-                    desc: 'Allongé au sol, abdos tendus et jambes droites. Relever le buste et une jambe opposée pour aller toucher le pied avec la main, redescendre et alterner.'
-                }
-            ]
-        };
-
-        /* =====================================================================
-           3. ÉTAT DE L'APPLICATION & GESTION LOCALSTORAGE
-           ===================================================================== */
-        const STORAGE_KEY = 'jordan_canadaman_app_v1';
-
-        let appState = {
-            currentTab: 'plan',
-            selectedWeek: 5, // Semaine actuelle (5 décembre 2026)
-            planViewMode: 'day', // 'day' (Aujourd'hui seulement) ou 'week' (Toute la semaine)
-            selectedDayIndex: null, // null = détection automatique du jour réel
-            expandedInlineMuscu: {
-                'w5_d5': true // Déplié par défaut aujourd'hui samedi pour accès immédiat
-            },
-            completedSessions: {}, // ex: "w5_d1_s0": { done: true, date: "2026-12-01", note: "42 min, 142 bpm" }
-            customSessions: {},    // ex: "w5_d0": [ { time, type, title } ]
-            selectedMuscuProg: 'haut',
-            customExercises: { haut: [], bas: [] },
-            activeWorkoutDraft: {
-                haut: {}, // ex: "h5": [ { weight: "45", reps: "10", done: false }, ... ]
-                bas: {}
-            },
-            lastUsedWeights: {
-                // Pré-remplissage réaliste de départ modifiable à tout moment
-                h5: [{ weight: '45', reps: '10' }, { weight: '45', reps: '10' }, { weight: '50', reps: '8' }, { weight: '50', reps: '8' }],
-                h6: [{ weight: '40', reps: '10' }, { weight: '40', reps: '10' }, { weight: '45', reps: '8' }, { weight: '45', reps: '8' }],
-                h7: [{ weight: '30', reps: '10' }, { weight: '30', reps: '10' }, { weight: '35', reps: '8' }, { weight: '35', reps: '8' }],
-                h8: [{ weight: '20', reps: '10' }, { weight: '20', reps: '10' }, { weight: '25', reps: '8' }, { weight: '25', reps: '8' }],
-                h11: [{ weight: '35', reps: '10' }, { weight: '35', reps: '10' }, { weight: '40', reps: '8' }, { weight: '40', reps: '8' }],
-                b2: [{ weight: '185', reps: '10' }, { weight: '185', reps: '10' }, { weight: '205', reps: '8' }, { weight: '205', reps: '8' }],
-                b3: [{ weight: '35', reps: '10' }, { weight: '35', reps: '10' }, { weight: '40', reps: '8' }, { weight: '40', reps: '8' }],
-                b4: [{ weight: '155', reps: '10' }, { weight: '155', reps: '10' }, { weight: '175', reps: '8' }, { weight: '175', reps: '8' }],
-                b5: [{ weight: '15', reps: '10' }, { weight: '15', reps: '10' }, { weight: '20', reps: '8' }, { weight: '20', reps: '8' }],
-                b6a: [{ weight: '30', reps: '15' }, { weight: '30', reps: '15' }, { weight: '30', reps: '15' }, { weight: '30', reps: '15' }],
-                b7a: [{ weight: '40', reps: '15' }, { weight: '40', reps: '15' }, { weight: '40', reps: '15' }, { weight: '40', reps: '15' }]
-            },
-            workoutHistory: [],
-            weightEntries: [
-                { date: '2026-11-02', weight: 195.0, note: 'Début bloc prise de masse' },
-                { date: '2026-11-16', weight: 196.2, note: 'Matin à jeun' },
-                { date: '2026-12-01', weight: 197.0, note: 'Matin à jeun' }
-            ]
-        };
-
-        let pendingSessionDayIndex = null;
-        let timerInterval = null;
-        let timerSecondsLeft = 0;
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appState = { ...appState, ...parsed };
-                }
-            } catch (e) {
-                console.error('Erreur lecture localStorage:', e);
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (e) {
-                console.error('Erreur sauvegarde localStorage:', e);
-            }
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2600);
-        }
-
-        /* =====================================================================
-           4. NAVIGATION ENTRE ONGLETS
-           ===================================================================== */
-        function switchTab(tabName) {
-            appState.currentTab = tabName;
-            saveState();
-
-            ['plan', 'muscu', 'stats'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
-                
-                // Desktop buttons
-                const dBtn = document.getElementById(`nav-desk-${t}`);
-                if (dBtn) {
-                    if (t === tabName) {
-                        dBtn.className = 'nav-desk-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-cyan-500 text-slate-950';
-                    } else {
-                        dBtn.className = 'nav-desk-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400 hover:text-white';
-                    }
-                }
-
-                // Mobile buttons
-                const mBtn = document.getElementById(`nav-mob-${t}`);
-                if (mBtn) {
-                    mBtn.className = t === tabName
-                        ? 'nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-cyan-400'
-                        : 'nav-mob-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400';
-                }
-            });
-
-            if (tabName === 'plan') renderPlanTab();
-            if (tabName === 'muscu') renderMuscuTab();
-            if (tabName === 'stats') renderStatsTab();
-        }
-
-        /* =====================================================================
-           5. ONGLET 1 : PLANIFICATION CANADA MAN (48 SEMAINES)
-           ===================================================================== */
-        function initWeekSelector() {
-            const selector = document.getElementById('week-selector');
-            selector.innerHTML = '';
-            for (let w = 1; w <= 48; w++) {
-                const weekData = WEEKS_PLAN[w];
-                const monthMeta = MONTHS_META.find(m => m.id === weekData.monthId);
-                const opt = document.createElement('option');
-                opt.value = w;
-                opt.textContent = `Sem. ${w} — ${monthMeta.name} (${weekData.type})`;
-                selector.appendChild(opt);
-            }
-
-            const pillsContainer = document.getElementById('month-pills');
-            pillsContainer.innerHTML = '';
-            MONTHS_META.forEach(m => {
-                const btn = document.createElement('button');
-                btn.id = `pill-${m.id}`;
-                btn.textContent = m.name.replace(' 202', ' \'2');
-                btn.onclick = () => selectWeek(m.weeks[0]);
-                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border border-slate-800 bg-slate-950 text-slate-400 hover:text-white';
-                pillsContainer.appendChild(btn);
-            });
-        }
-
-        function selectWeek(weekNum) {
-            if (weekNum < 1) weekNum = 1;
-            if (weekNum > 48) weekNum = 48;
-            appState.selectedWeek = weekNum;
-            saveState();
-            renderPlanTab();
-        }
-
-        function changeWeek(delta) {
-            selectWeek(appState.selectedWeek + delta);
-        }
-
-        function getTodayIndices() {
-            const now = new Date();
-            // Lundi = 0 ... Dimanche = 6
-            const jsDay = now.getDay();
-            const dayIdx = jsDay === 0 ? 6 : jsDay - 1;
-
-            // Calcul automatique de la semaine par rapport au lundi 2 novembre 2026 (Semaine 1)
-            const planStart = new Date(2026, 10, 2); // 2 nov 2026
-            const diffDays = Math.floor((now - planStart) / (1000 * 60 * 60 * 24));
-            let weekNum = Math.floor(diffDays / 7) + 1;
-            if (weekNum < 1) weekNum = 1;
-            if (weekNum > 48) weekNum = 48;
-
-            return { weekNum, dayIdx };
-        }
-
-        function setPlanViewMode(mode) {
-            appState.planViewMode = mode;
-            if (mode === 'day' && appState.selectedDayIndex === null) {
-                appState.selectedDayIndex = getTodayIndices().dayIdx;
-            }
-            saveState();
-            renderPlanTab();
-        }
-
-        function changeSelectedDay(delta) {
-            const currentDay = appState.selectedDayIndex !== null ? appState.selectedDayIndex : getTodayIndices().dayIdx;
-            let nextDay = currentDay + delta;
-            let nextWeek = appState.selectedWeek;
-
-            if (nextDay < 0) {
-                if (nextWeek > 1) {
-                    nextWeek--;
-                    nextDay = 6;
-                } else {
-                    nextDay = 0;
-                }
-            } else if (nextDay > 6) {
-                if (nextWeek < 48) {
-                    nextWeek++;
-                    nextDay = 0;
-                } else {
-                    nextDay = 6;
-                }
-            }
-
-            appState.selectedWeek = nextWeek;
-            appState.selectedDayIndex = nextDay;
-            saveState();
-            renderPlanTab();
-        }
-
-        function jumpToToday() {
-            const today = getTodayIndices();
-            appState.selectedWeek = today.weekNum;
-            appState.selectedDayIndex = today.dayIdx;
-            appState.planViewMode = 'day';
-            saveState();
-            renderPlanTab();
-            showToast(`Retour à aujourd'hui (${DAYS_NAMES[today.dayIdx]})`);
-        }
-
-        function getBadgeStyle(type) {
-            switch (type) {
-                case 'Course':
-                    return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
-                case 'Vélo':
-                    return 'bg-blue-500/15 text-blue-300 border-blue-500/30';
-                case 'Muscu':
-                    return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-                case 'Brick':
-                    return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
-                case 'Nage':
-                    return 'bg-teal-500/15 text-teal-300 border-teal-500/30';
-                case 'Mobilité':
-                    return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
-                default:
-                    return 'bg-slate-800 text-slate-400 border-slate-700';
-            }
-        }
-
-        function renderPlanTab() {
-            const w = appState.selectedWeek;
-            const weekData = WEEKS_PLAN[w];
-            const monthMeta = MONTHS_META.find(m => m.id === weekData.monthId);
-
-            // Mise à jour en-tête de semaine
-            document.getElementById('week-selector').value = w;
-            document.getElementById('week-title').textContent = `${monthMeta.name} — Semaine ${w}`;
-            document.getElementById('month-objective-badge').textContent = monthMeta.obj;
-
-            const typeBadge = document.getElementById('week-badge-type');
-            typeBadge.textContent = weekData.type;
-            if (weekData.type.includes('Assimilation') || weekData.type.includes('Affûtage')) {
-                typeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-            } else if (weekData.type.includes('Surcharge') || weekData.type.includes('Pic') || weekData.type.includes('Jour J')) {
-                typeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30';
-            } else {
-                typeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
-            }
-
-            // Mise à jour pilules des mois
-            MONTHS_META.forEach(m => {
-                const pill = document.getElementById(`pill-${m.id}`);
-                if (pill) {
-                    if (m.id === weekData.monthId) {
-                        pill.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border border-cyan-500 bg-cyan-500/20 text-cyan-300';
-                    } else {
-                        pill.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border border-slate-800 bg-slate-950 text-slate-400 hover:text-white';
-                    }
-                }
-            });
-
-            // Rendu des jours (soit le jour sélectionné uniquement, soit les 7 jours de la semaine)
-            const container = document.getElementById('days-container');
-            container.innerHTML = '';
-
-            const todayInfo = getTodayIndices();
-            const isDayMode = appState.planViewMode === 'day';
-            const activeDayIdx = appState.selectedDayIndex !== null ? appState.selectedDayIndex : todayInfo.dayIdx;
-
-            // Mise à jour des boutons de bascule Jour / Semaine
-            const btnDay = document.getElementById('btn-view-day');
-            const btnWeek = document.getElementById('btn-view-week');
-            const dayNavBar = document.getElementById('day-navigation-bar');
-
-            if (isDayMode) {
-                btnDay.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-cyan-500 text-slate-950';
-                btnWeek.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white';
-                dayNavBar.classList.remove('hidden');
-                container.className = 'grid grid-cols-1 gap-4';
-            } else {
-                btnWeek.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-cyan-500 text-slate-950';
-                btnDay.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white';
-                dayNavBar.classList.add('hidden');
-                container.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-            }
-
-            let totalTrackable = 0;
-            let totalDone = 0;
-
-            DAYS_NAMES.forEach((dayName, dayIdx) => {
-                const baseSessions = weekData.days[dayIdx] || [];
-                const customKey = `w${w}_d${dayIdx}`;
-                const extraSessions = appState.customSessions[customKey] || [];
-                const allSessions = [...baseSessions, ...extraSessions];
-
-                // Calcul de la progression sur toute la semaine
-                allSessions.forEach((sess, sIdx) => {
-                    if (sess.type !== 'Repos') {
-                        totalTrackable++;
-                        if (appState.completedSessions[`w${w}_d${dayIdx}_s${sIdx}`]?.done) {
-                            totalDone++;
-                        }
-                    }
-                });
-
-                // Si on est en mode "Aujourd'hui seulement", on n'affiche que la carte du jour ciblé
-                if (isDayMode && dayIdx !== activeDayIdx) {
-                    return;
-                }
-
-                // Calcul si toutes les séances actives du jour sont complétées
-                const activeSessions = allSessions.filter(item => item.type !== 'Repos');
-                const dayAllDone = activeSessions.length > 0 && activeSessions.every((_, idx) => {
-                    const realIdx = allSessions.findIndex((x, i) => i >= idx && x === activeSessions[idx]);
-                    return appState.completedSessions[`w${w}_d${dayIdx}_s${realIdx}`]?.done;
-                });
-
-                const isActualToday = (w === todayInfo.weekNum && dayIdx === todayInfo.dayIdx);
-
-                // Détection automatique du programme muscu du jour :
-                // Mardi (1) & Samedi (5) = Haut du corps | Mercredi (2) & Dimanche (6) = Bas du corps
-                let dayMuscuProg = null;
-                if (dayIdx === 1 || dayIdx === 5) dayMuscuProg = 'haut';
-                if (dayIdx === 2 || dayIdx === 6) dayMuscuProg = 'bas';
-
-                const card = document.createElement('div');
-                card.className = `rounded-2xl border p-4 sm:p-5 transition-all ${
-                    dayAllDone
-                        ? 'bg-emerald-950/20 border-emerald-500/40'
-                        : isActualToday
-                            ? 'bg-slate-900 border-cyan-500/50 shadow-lg shadow-cyan-500/5'
-                            : 'bg-slate-900 border-slate-800'
-                }`;
-
-                let sessionsHTML = '';
-                allSessions.forEach((sess, sIdx) => {
-                    const sessKey = `w${w}_d${dayIdx}_s${sIdx}`;
-                    const record = appState.completedSessions[sessKey] || { done: false, note: '' };
-                    const isRepos = sess.type === 'Repos';
-
-                    // Déterminer si cette séance déclenche le bloc interactif de musculation
-                    <!-- Déterminer si cette séance déclenche le programme de musculation -->
-                    const isMuscu = sess.type === 'Muscu';
-                    const muscuTarget = sess.title.toLowerCase().includes('bas') ? 'bas' : (dayMuscuProg || 'haut');
-
-                    sessionsHTML += `
-                        <div class="p-3 rounded-xl border transition-all ${
-    
+                <button onclick="closeModal('modal-
